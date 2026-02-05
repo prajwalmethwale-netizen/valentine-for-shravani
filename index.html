@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shravani ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #2b002b, #000);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Layout */
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 0 30px rgba(255,0,100,0.3);
+  z-index: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  color: #ff77aa;
+  font-size: 2.4em;
+}
+
+h2 {
+  font-weight: normal;
+}
+
+/* Photo */
+.photo {
+  width: 160px;
+  height: 160px;
+  margin: 15px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #ff4f8b;
+  box-shadow: 0 0 20px rgba(255,79,139,0.6);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Letter */
+.letter {
+  background: rgba(255,255,255,0.12);
+  padding: 18px;
+  border-radius: 15px;
+  margin: 20px 0;
+  line-height: 1.6;
+  font-size: 1.05em;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  border: none;
+  padding: 14px 26px;
+  border-radius: 30px;
+  font-size: 1.05em;
+  color: white;
+  cursor: pointer;
+}
+
+.yes {
+  background: linear-gradient(45deg, #ff2f6e, #ff7aa2);
+  box-shadow: 0 0 15px rgba(255,47,110,0.6);
+}
+
+.no {
+  background: rgba(255,255,255,0.25);
+}
+
+/* FAST Falling Hearts */
+.heart {
+  position: fixed;
+  top: -10vh;
+  font-size: 22px;
+  color: #ff4f8b;
+  animation: fallFast linear;
+  pointer-events: none;
+}
+
+@keyframes fallFast {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* Falling Roses */
+.rose {
+  position: fixed;
+  top: -10vh;
+  font-size: 22px;
+  animation: fallRose linear;
+  pointer-events: none;
+}
+
+@keyframes fallRose {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+  <div class="card">
+    <h1>Shravani ❤️</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="photo">
+      <img src="us.jpg" alt="Us Together">
+    </div>
+
+    <div class="letter">
+      You are my calm in chaos,<br>
+      my smile without reason,<br>
+      my forever in every heartbeat.<br><br>
+      This Valentine’s Day,<br>
+      will you choose me the way I choose you?
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="goForever()">Yes, Always ❤️</button>
+      <button class="no" id="noBtn" onclick="noClicked()">No 🙈</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+  <div class="card">
+    <h1>Forever & Always 💍</h1>
+
+    <div class="letter">
+      From this moment on,<br>
+      it’s <b>you and me</b> every laugh, every tear,<br>
+      every dream, every tomorrow.<br><br>
+      I promise to stand by you,<br>
+      love you louder on quiet days,<br>
+      and choose you again and again.<br><br>
+      This isn’t just Valentine’s…<br>
+      this is <b>our forever</b>, Baby ❤️
+    </div>
+
+    <h2>♾️</h2>
+  </div>
+</div>
+
+<script>
+/* YES button */
+function goForever() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+/* NO button teasing */
+function noClicked() {
+  const btn = document.getElementById("noBtn");
+  btn.innerText = "Try again 😏";
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 70 + "%";
+  btn.style.top = Math.random() * 70 + "%";
+}
+
+/* FAST Hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 3000);
+}, 200);
+
+/* Roses */
+setInterval(() => {
+  const r = document.createElement("div");
+  r.className = "rose";
+  r.innerHTML = "🌹";
+  r.style.left = Math.random() * 100 + "vw";
+  r.style.animationDuration = (Math.random() * 3 + 5) + "s";
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 8000);
+}, 900);
+</script>
+
+</body>
+</html>
